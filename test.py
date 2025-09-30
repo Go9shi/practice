@@ -1,6 +1,6 @@
 s = input()
-s = s.lower()
-c = s.count("!") + s.count('%') + s.count('#') + s.count('@')
-s = s.replace('!', '').replace('%', '').replace('#', '').replace('@', '')
-print(c)
-print(s)
+s = s.split()
+lens = []
+for i in s:
+    lens.append(len(i))
+print(round( sum(lens) / len(lens), 2))
