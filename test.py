@@ -1,6 +1,6 @@
-s = input()
-s = s.split()
-lens = []
+s = input().replace(' ', '').lower()
+arr = []
 for i in s:
-    lens.append(len(i))
-print(round( sum(lens) / len(lens), 2))
+    if i not in arr: arr.append(i)
+
+print(' '.join(sorted(arr)))
