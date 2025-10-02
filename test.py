@@ -1,10 +1,11 @@
-s = input().lower()
+s = input()
+s = s.lower()
 spec = '!,.?;:#$%^&*(),'
 for i in spec:
     s = s.replace(i, '')
 
-words = s.split()
 words1 =[]
+words = s.split()
 
 for w in words:
     if w not in words1: words1.append(w)
@@ -32,5 +33,6 @@ for w in words1:
 
 for i in arr_de:
     words1.remove(i)
+
 
 for i in sorted(words1): print(i)
