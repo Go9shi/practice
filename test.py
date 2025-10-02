@@ -9,24 +9,28 @@ words1 =[]
 for w in words:
     if w not in words1: words1.append(w)
 
-
+arr_de = []
 
 for w in words1:
     if len(w)<5: 
         try:
-            words1.remove(w)
+            arr_de.append(w)
             continue
         except: continue
 
     
-    c = 0
+    c = []
     for l in w:
-        if w.count(l) == 1: 
-            c+=1
-    if c<4 and s.count(w)>2: 
+        if l not in c: 
+            c+=[l]
+    if len(c)<4 or words.count(w)<=2: 
         try:
-            words1.remove(w)
+            arr_de.append(w)
             continue
         except: continue
 
-print(sorted(words1))
+
+for i in arr_de:
+    words1.remove(i)
+
+for i in sorted(words1): print(i)
