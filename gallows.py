@@ -1,5 +1,7 @@
 import random
 import time
+import os
+clear = lambda: os.system('cls')
 
 words = ['актёр', 'амёба', 'акция', 'вафля']
 
@@ -86,6 +88,7 @@ def check(word:str = 'актёр', letter:str = 'а'):
 
 
 def render(errors: int = 0, word:str = 'актёр', letters: list = ['к', "т"], wrong_letters:list = ['щ', 'и']):
+    clear()
     hidden_word = ['_','_','_','_','_']
     c = 0
     for i in word:
@@ -133,6 +136,7 @@ def game():
     word = random.choice(words)
     
     print("Я уже выбрал тебе слово! Попробуй угадай!")
+    time.sleep(5)
     render(0, word, [], [])
 
 
