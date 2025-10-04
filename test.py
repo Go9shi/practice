@@ -4,6 +4,7 @@ spec = '!,.?;:#$%^&*(),'
 for i in spec:
     s = s.replace(i, '')
 
+
 words1 =[]
 words = s.split()
 
