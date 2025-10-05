@@ -3,35 +3,39 @@ alf_ru = 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'
 alf_en = 'abcdefghijklmnopqrstuvwxyz'
 
 def encrypt(k:int = 3, text:str='hello'):
-    text = text.replace(' ', '')
     result = ''
     for i in text:
-        if text[0] in alf_ru: 
+        if i in alf_ru: 
             alf = alf_ru
             i_index = alf.index(i)
             result += alf[(i_index+k)%33]
 
-        else: 
+        elif i in alf_en: 
             alf = alf_en
             i_index = alf.index(i)
             result += alf[(i_index+k)%26]
+
+        else: 
+            result += i
 
     return result
 
 
 def decipher(k:int = 3, text:str='khoor'):
-    text = text.replace(' ', '')
     result = ''
     for i in text:
-        if text[0] in alf_ru: 
+        if i in alf_ru: 
             alf = alf_ru
             i_index = alf.index(i)
             result += alf[(i_index-k)%33]
 
-        else: 
+        elif i in alf_en: 
             alf = alf_en
             i_index = alf.index(i)
             result += alf[(i_index-k)%26]
+
+        else: 
+            result += i
 
     return result
 
