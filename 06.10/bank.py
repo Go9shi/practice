@@ -20,8 +20,21 @@ def create_account():
     menu()
 
 
+def check_balance():
+    clear()
+    try:
+        acc_id = int(input('Введите номер счета, баланс которого Вы хотите узнать: '))
+    except: 
+        print('К сожалению, такого счета не существует.')
+        input('Нажмите enter, чтобы продолжить')
+        menu()
 
-
+    if acc_id not in bank_accounts.keys():
+        print('К сожалению, такого счета не существует.')
+    else:
+        print(f'Баланс счета под номером {acc_id} составляет {bank_accounts[acc_id]} рублей.')
+    input('Нажмите enter, чтобы продолжить')
+    menu()
 
 
 
@@ -50,7 +63,7 @@ def menu(error: bool = False):
         elif choice=='3':
             pass
         elif choice=='4':
-            pass
+            check_balance()
         elif choice=='5':
             create_account()
         else:
