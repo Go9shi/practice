@@ -36,8 +36,27 @@ def check_balance():
     input('Нажмите enter, чтобы продолжить')
     menu()
 
+def write_off():
+    clear()
+    try:
+        acc_id = int(input('Введите номер счета, с которого вы хотите снять деньги: '))
+        summ = int(input('Введите сумму, которую вы хотите снять: '))
+    except: 
+        print('К сожалению, Вы ввели неккоректное значение. Попробуйте еще раз.')
+        input('Нажмите enter, чтобы продолжить')
+        menu()
 
-
+    if acc_id not in bank_accounts.keys():
+        print('К сожалению, такого счета не существует.')
+    elif summ>bank_accounts[acc_id]:
+        print('К сожалению, на счету недостаточно средств.')
+    else:
+        bank_accounts[acc_id] -= summ
+        print(f'Вы успешно сняли со счета под номером {acc_id} средства в размере {summ} рублей')
+        print(f'Текущий баланс: {bank_accounts[acc_id]}')
+    
+    input('Нажмите enter, чтобы продолжить')
+    menu()
 
 
 def menu(error: bool = False):
@@ -61,7 +80,7 @@ def menu(error: bool = False):
         elif choice=='2':
             pass
         elif choice=='3':
-            pass
+            write_off()
         elif choice=='4':
             check_balance()
         elif choice=='5':
