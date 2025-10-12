@@ -59,6 +59,28 @@ def write_off():
     menu()
 
 
+def top_up():
+    clear()
+    try:
+        acc_id = int(input('Введите номер счета, который вы хотите пополнить: '))
+        summ = int(input('Введите сумму, на которую вы хотите пополнить: '))
+    except: 
+        print('К сожалению, Вы ввели неккоректное значение. Попробуйте еще раз.')
+        input('Нажмите enter, чтобы продолжить')
+        menu()
+
+    if acc_id not in bank_accounts.keys():
+        print('К сожалению, такого счета не существует.')
+    else:
+        bank_accounts[acc_id] += summ
+        print(f'Вы успешно поплнили счет под номером {acc_id} средства в размере {summ} рублей')
+        print(f'Текущий баланс: {bank_accounts[acc_id]}')
+    
+    input('Нажмите enter, чтобы продолжить')
+    menu()
+
+
+
 def menu(error: bool = False):
     while True:
         clear()
@@ -78,7 +100,7 @@ def menu(error: bool = False):
         if choice=='1':
             pass
         elif choice=='2':
-            pass
+            top_up()
         elif choice=='3':
             write_off()
         elif choice=='4':
