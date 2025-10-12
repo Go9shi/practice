@@ -4,23 +4,57 @@ import os
 
 clear = lambda: os.system('cls') # Стирает cmd
 
-bank_accounts = {1234: 100}
+bank_accounts = {1234: 100, 9999: 505}
 
-def menu():
+def create_account():
+    clear()
+    print('Благодарим, что Вы выбрали именно ТруБанк для создания Вашего счета!')
+    while True:
+        acc_id = random.randint(1000, 9999)
+        if acc_id not in bank_accounts.keys():
+            bank_accounts[acc_id] = 0
+            break
+    print(f'Ваш счет под номером {acc_id} успешно зарегистрирован!')
+    print(f'На данный момент на счету: {bank_accounts[acc_id]}')
+    input('Нажмите enter, чтобы продолжить')
+    menu()
+
+
+
+
+
+
+
+
+
+def menu(error: bool = False):
     while True:
         clear()
-        print('Доброго времени суток! Вы находитесь в главном меню банка ТруБанк.')
-        print(f'На данный момент в банке зарегистрированно {len(bank_accounts)} счета/ов')
+        if error:
+            print('Не понял! Давайте еще раз.')
+        else:
+            print('Доброго времени суток! Вы находитесь в главном меню банка ТруБанк.')
+            print(f'На данный момент в банке зарегистрированно {len(bank_accounts)} счета/ов')
         print('Возможные операции:')
         print('1. Перевод')
         print('2. Пополнение счета')
         print('3. Списание со счета')
         print('4. Проверка баланса счета')
         print('5. Создание счета')
-        input('Какое действие Вы хотите сделать? Напишите ТОЛЬКО цифру: ')
+        choice = input('Какое действие Вы хотите сделать? Напишите ТОЛЬКО цифру: ')
 
-
-
+        if choice=='1':
+            pass
+        elif choice=='2':
+            pass
+        elif choice=='3':
+            pass
+        elif choice=='4':
+            pass
+        elif choice=='5':
+            create_account()
+        else:
+            menu(error=True)
 
 
 
