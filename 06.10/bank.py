@@ -80,6 +80,33 @@ def top_up():
     menu()
 
 
+def money_transfer():
+    clear()
+    try:
+        from_id = int(input('Введите номер счета отправителя: '))
+        to_id = int(input('Введите номер счета получателя: '))
+        summ = int(input('Введите сумму, перевода: '))
+    except: 
+        print('К сожалению, Вы ввели неккоректное значение. Попробуйте еще раз.')
+        input('Нажмите enter, чтобы продолжить')
+        menu()
+
+    if (from_id not in bank_accounts.keys()) or (to_id not in bank_accounts.keys()):
+        print('К сожалению, такого счета не существует.')
+    elif summ>bank_accounts[from_id]:
+        print('К сожалению, на счету отправителя недостаточно средств.')
+    else:
+        clear()
+        bank_accounts[from_id] -= summ
+        bank_accounts[to_id] += summ
+        print(f'Вы успешно выполнили перевод со счета {from_id} на счет {to_id}. Сумма перевода составила {summ}')
+        print(f'Текущий баланс счета {from_id}: {bank_accounts[from_id]}')
+        print(f'Текущий баланс счета {to_id}: {bank_accounts[to_id]}')
+    
+    input('Нажмите enter, чтобы продолжить')
+    menu()
+
+
 
 def menu(error: bool = False):
     while True:
@@ -98,7 +125,7 @@ def menu(error: bool = False):
         choice = input('Какое действие Вы хотите сделать? Напишите ТОЛЬКО цифру: ')
 
         if choice=='1':
-            pass
+            money_transfer()
         elif choice=='2':
             top_up()
         elif choice=='3':
