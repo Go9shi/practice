@@ -5,11 +5,24 @@
 '''
 
 
-natural_number_series = ''
+def find_num(n: int = 10):
+    digits = 1
+    while n >= 9 * (10 ** (digits - 1)) * digits:
+        n -= 9 * (10 ** (digits - 1)) * digits
+        digits += 1
+    
+    # Номер числа среди digits-значных
+    number = 10 ** (digits - 1) + n // digits
+    digit_index_in_number = n % digits
 
-for i in range(1, 99999):
-    natural_number_series += str(i)
+    return str(number)[digit_index_in_number]
 
-# print(len(natural_number_series))
-N = int(input('Введите число N: '))
-print(natural_number_series[N])
+
+
+if __name__ == '__main__':
+    try:
+        N = int(input('Введите число N: '))
+    except:
+        print('Я ж попросил число!')
+    else:
+        print(find_num(N))
