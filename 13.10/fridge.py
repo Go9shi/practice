@@ -67,6 +67,7 @@ def add_by_note(s:str = 'Аджика 1 2025-10-13'):
 def find(s: str = 'Пельмени') -> dict:
     '''
     Ищет нужные продукты в холодильнике и возвращает их
+    Может принимать примерное значение, например "пельмени" без указания фирмы
     '''
     s = s.lower()
     ans = {}
@@ -114,6 +115,44 @@ def put_food_in_refrigerator(error: bool = False): # error - передаетс�
         menu()
 
 
+def find_food_in_refrigerator():
+    """
+    Функция, взаимодействующая с юзером
+    Ищет продукты, который попросит юзер
+    """
+    clear()
+    print('Воу! Да ты проголодался!!!')
+    print('Что хочешь найти? ')
+    print('Напиши название продукта (можно приблизительно)')
+    s = input('Ввод: ')
+    response = find(s) # Получаем все подходящие продукты
+    total = amount(s) # Вес всех подходящих продуктов
+
+    if not response:
+        print('К сожалению, я ничего не нашел(((')
+        input('Нажмите enter, чтобы продолжить')
+        menu()
+    else:
+        print('Нашел!')
+        print("-" * 50)
+
+        for product in response.keys(): # Перебираем каждый продукт
+            print(f'📦 {product}:')
+            count_of_part = 0  # Номер партии
+            for part in response[product]: # Перебираем партии данного продукта
+                count_of_part += 1
+                if part['expiration_date']: # Если указана дата
+                    print(f'• Партия {count_of_part}: {part['amount']} кг, срок годности: {part['expiration_date']}')
+                else: # Если нет
+                    print(f'• Партия {count_of_part}: {part['amount']} кг')
+        
+        
+        print("-" * 50)
+        print(f'Всего: {total} кг')
+        input('Нажмите enter, чтобы продолжить')
+        menu()
+
+
 def menu(error: bool = False): # error - передается true когда юзер вводит что-то не то
     '''
     Основное меню программы
@@ -133,7 +172,7 @@ def menu(error: bool = False): # error - передается true когда ю
         if choice=='1':
             put_food_in_refrigerator()
         elif choice=='2':
-            pass
+            find_food_in_refrigerator()
         else:
             menu(error=True)
 
