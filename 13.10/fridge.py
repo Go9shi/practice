@@ -9,6 +9,10 @@ goods = {
         # Вторая партия продукта 'Пельмени Универсальные':
         {'amount': Decimal('2'), 'expiration_date': date(2023, 8, 1)},
     ],
+    'Пельмени Ариант': [
+        # Первая партия продукта 'Пельмени Универсальные':
+        {'amount': Decimal('0.8'), 'expiration_date': date(2025, 10, 13)}
+    ],
     'Вода': [
         {'amount': Decimal('1.5'), 'expiration_date': None}
     ],
@@ -49,7 +53,8 @@ def add_by_note(s:str = 'Аджика 1 2025-10-13'):
 
 
 def find(s: str = 'Пельмени'):
-    ans = []
+    s = s.lower()
+    ans = {}
     for i in goods.keys():
         if i.lower().count(s):
             ans[i] = goods[i]
