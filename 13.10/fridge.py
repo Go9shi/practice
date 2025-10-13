@@ -52,7 +52,7 @@ def add_by_note(s:str = 'Аджика 1 2025-10-13'):
     add(title=title, amount=amount, expiration_date=expiration_date)  # Добавляем в холодильник
 
 
-def find(s: str = 'Пельмени'):
+def find(s: str = 'Пельмени') -> dict:
     s = s.lower()
     ans = {}
     for i in goods.keys():
@@ -60,6 +60,18 @@ def find(s: str = 'Пельмени'):
             ans[i] = goods[i]
     return ans
 
+# Считает сколько есть в холодилнике того или иного продукта
+# Может принимать примерное значение, например "пельмени" без указания фирмы
+def amount(s: str = 'Пельмени'):
+    products = find(s) # Список с продуктами которые нам нужны и они есть в холодильнике
+    count = 0 # Колво скоько есть продукта
+    for product in products.keys():
+        for i in products[product]:
+            count += i['amount']
+    
+    return count
+
+
 
 if __name__ == '__main__':
-    print(find())
+    print(amount())
