@@ -48,7 +48,13 @@ def add_by_note(s:str = 'Аджика 1 2025-10-13'):
     add(title=title, amount=amount, expiration_date=expiration_date)  # Добавляем в холодильник
 
 
+def find(s: str = 'Пельмени'):
+    ans = []
+    for i in goods.keys():
+        if i.lower().count(s):
+            ans[i] = goods[i]
+    return ans
 
 
 if __name__ == '__main__':
-    add_by_note(input())
+    print(find())
