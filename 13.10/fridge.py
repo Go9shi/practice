@@ -14,37 +14,39 @@ goods = {
     ],
 }
 
+# Парсит дату
+# Если строка - дата, то возвращаем дату
+# Если нет - то ничего
 def parse_date(date_str: str):
     try:
         return datetime.strptime(date_str, DATE_FORMAT).date()
     except:
         return None
 
-
+# Добавляет новые продукты в холодильник
 def add(title: str = 'Аджика', amount: Decimal = Decimal('1'), expiration_date = None):
-    expiration_date = parse_date(expiration_date)
 
-    if title in goods:
+    if title in goods: # Если продукт уже в холодильникеЮ то кидаем к сородичам
         goods[title] += [{'amount': amount, 'expiration_date': expiration_date}]
-    else:
+    else: # Если продукт новенький
         goods[title] = [{'amount': amount, 'expiration_date': expiration_date}]
 
-
+# Добавляет новые продукты, беря данные из строки
 def add_by_note(s:str = 'Аджика 1 2025-10-13'):
-    
-    s = s.split(' ')
-    expiration_date = parse_date(s[-1])
+    s = s.split(' ') # Разбиваем строку по пробелам
+    expiration_date = parse_date(s[-1]) # Пытаемся распарсить дату
 
-    if expiration_date:
-        amount = s[-2]
-        title = ' '.join(s[-3::-1])
+    if expiration_date: # Если есть дата
+        amount = s[-2] # Кол-во это 2 элемент с конца
+        title = ' '.join(s[-3::-1]) # Название это все начало
     else:
-        amount = s[-1]
-        title = ' '.join(s[-2::-1])
+        amount = s[-1] # Кол-во это 1 элемент с конца
+        title = ' '.join(s[-2::-1]) # Название это все начало
 
     
-    amount = Decimal(amount)
-    add(title=title, amount=amount, expiration_date=expiration_date)
+    amount = Decimal(amount) # Форматируем кол-во
+    add(title=title, amount=amount, expiration_date=expiration_date)  # Добавляем в холодильник
+
 
 
 
