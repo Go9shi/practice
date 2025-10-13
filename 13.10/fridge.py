@@ -1,6 +1,8 @@
 from decimal import Decimal
 from datetime import datetime, date
+import os
 
+clear = lambda: os.system('cls') # Стирает cmd
 DATE_FORMAT = '%Y-%m-%d'
 goods = {
     'Пельмени Универсальные': [
@@ -87,6 +89,30 @@ def amount(s: str = 'Пельмени') -> Decimal:
     return count
 
 
+def menu(error: bool = False): # error - передается true когда юзер вводит что-то не то
+    '''
+    Основное меню программы
+    '''
+    while True:
+        clear()
+        if error: # Если юзер написал что-то непонятное 
+            print('Не понял! Давайте еще раз.')
+        else:
+            print('Доброго времени суток! Вы находитесь в главном меню Холодильника.')
+            print(f'На данный момент холодильник забит {amount('')} кг еды!')
+        print('Возможные операции:')
+        print('1. Положить продукты в холодильник')
+        print('2. Найти продукты в холодильнике')
+        choice = input('Какое действие Вы хотите сделать? Напишите ТОЛЬКО цифру: ')
+
+        if choice=='1':
+            pass
+        elif choice=='2':
+            pass
+        else:
+            menu(error=True)
+
+
 
 if __name__ == '__main__':
-    print(amount())
+    menu()
