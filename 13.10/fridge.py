@@ -61,6 +61,7 @@ def add_by_note(s:str = 'Аджика 1 2025-10-13'):
     
     amount = Decimal(amount) # Форматируем кол-во
     add(title=title, amount=amount, expiration_date=expiration_date)  # Добавляем в холодильник
+    return title, amount, expiration_date
 
 
 def find(s: str = 'Пельмени') -> dict:
@@ -89,6 +90,30 @@ def amount(s: str = 'Пельмени') -> Decimal:
     return count
 
 
+def put_food_in_refrigerator(error: bool = False): # error - передается true когда юзер вводит что-то не то
+    """
+    Функция, взаимодействующая с юзером
+    Добавляет продукт, который попросит юзер
+    """
+    clear()
+    if error:
+        print('Произошла ошибка! Давай попробуем еще раз.')
+    else:
+        print('Прекрасно! Я вижу, ты купил новые продукты!')
+    print('Что будем ложить? ')
+    print('Напиши в формате: {НАЗВАНИЕ} {КОЛ_ВО} {ГОД-МЕСЯЦ-ДЕНЬ (опционально)}')
+    s = input()
+
+    try:
+        title, amount, expiration_date = add_by_note(s) # Добавляем продукты в холодильник и запоминаем что мы добавили
+    except:
+        put_food_in_refrigerator(error=True)
+    else:
+        print(f'Отлично! Ты успешно добавил {title} в кол-ве {amount} кг')
+        input('Нажмите enter, чтобы продолжить')
+        menu()
+
+
 def menu(error: bool = False): # error - передается true когда юзер вводит что-то не то
     '''
     Основное меню программы
@@ -106,7 +131,7 @@ def menu(error: bool = False): # error - передается true когда ю
         choice = input('Какое действие Вы хотите сделать? Напишите ТОЛЬКО цифру: ')
 
         if choice=='1':
-            pass
+            put_food_in_refrigerator()
         elif choice=='2':
             pass
         else:
