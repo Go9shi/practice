@@ -10,6 +10,6 @@ natural_number_series = ''
 for i in range(1, 99999):
     natural_number_series += str(i)
 
-print(len(natural_number_series))
+# print(len(natural_number_series))
 N = int(input('Введите число N: '))
 print(natural_number_series[N])
