@@ -37,3 +37,6 @@ for i in arr_de:
 
 
 for i in sorted(words1): print(i)
+
+
+# тест
