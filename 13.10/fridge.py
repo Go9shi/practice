@@ -18,25 +18,34 @@ goods = {
     ],
 }
 
-# Парсит дату
-# Если строка - дата, то возвращаем дату
-# Если нет - то ничего
-def parse_date(date_str: str):
+
+def parse_date(date_str: str) -> date:
+    '''
+    Парсит дату
+    Если строка - дата, то возвращаем дату
+    Если нет - то ничего
+    '''
     try:
         return datetime.strptime(date_str, DATE_FORMAT).date()
     except:
         return None
 
-# Добавляет новые продукты в холодильник
+
 def add(title: str = 'Аджика', amount: Decimal = Decimal('1'), expiration_date = None):
+    '''
+    Добавляет новые продукты в холодильник
+    '''
 
     if title in goods: # Если продукт уже в холодильникеЮ то кидаем к сородичам
         goods[title] += [{'amount': amount, 'expiration_date': expiration_date}]
     else: # Если продукт новенький
         goods[title] = [{'amount': amount, 'expiration_date': expiration_date}]
 
-# Добавляет новые продукты, беря данные из строки
+
 def add_by_note(s:str = 'Аджика 1 2025-10-13'):
+    '''
+    Добавляет новые продукты, беря данные из строки
+    '''
     s = s.split(' ') # Разбиваем строку по пробелам
     expiration_date = parse_date(s[-1]) # Пытаемся распарсить дату
 
@@ -53,6 +62,9 @@ def add_by_note(s:str = 'Аджика 1 2025-10-13'):
 
 
 def find(s: str = 'Пельмени') -> dict:
+    '''
+    Ищет нужные продукты в холодильнике и возвращает их
+    '''
     s = s.lower()
     ans = {}
     for i in goods.keys():
@@ -60,9 +72,12 @@ def find(s: str = 'Пельмени') -> dict:
             ans[i] = goods[i]
     return ans
 
-# Считает сколько есть в холодилнике того или иного продукта
-# Может принимать примерное значение, например "пельмени" без указания фирмы
-def amount(s: str = 'Пельмени'):
+
+def amount(s: str = 'Пельмени') -> Decimal:
+    '''
+    Считает сколько есть в холодилнике того или иного продукта
+    Может принимать примерное значение, например "пельмени" без указания фирмы
+    '''
     products = find(s) # Список с продуктами которые нам нужны и они есть в холодильнике
     count = 0 # Колво скоько есть продукта
     for product in products.keys():
