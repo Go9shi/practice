@@ -9,6 +9,9 @@ class Character:
         '''Аттаковать кого-либо'''
         opponent.hp -= self._base_damage
 
+    def isAlive(self):
+        return self.hp > 0
+
 
 
 
