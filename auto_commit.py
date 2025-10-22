@@ -56,28 +56,30 @@ def main():
     status_output = get_status()
     if not status_output:
         print("✅ Нет изменений для коммита.")
-        return
-
-    print("\n📋 Статус изменений:")
-    print(status_output)
-
-    user_input = input("\n📝 Введите сообщение коммита (нажмите Enter для автогенерации): ").strip()
-
-    if not user_input:
-        commit_message = generate_commit_message(status_output)
-        print(f"🔄 Сгенерированное сообщение: {commit_message}")
     else:
-        commit_message = user_input
+        print("\n📋 Статус изменений:")
+        print(status_output)
 
-    print("\n🔄 Выполняю команды Git...")
+        user_input = input("\n📝 Введите сообщение коммита (нажмите Enter для автогенерации): ").strip()
 
-    run_command("git add .", "Ошибка при выполнении 'git add .'")
+        if not user_input:
+            commit_message = generate_commit_message(status_output)
+            print(f"🔄 Сгенерированное сообщение: {commit_message}")
+        else:
+            commit_message = user_input
 
-    run_command(f'git commit -m "{commit_message}"', "Ошибка при выполнении 'git commit'")
+        print("\n🔄 Выполняю команды Git...")
 
-    run_command("git push", "Ошибка при выполнении 'git push'")
+        run_command("git add .", "Ошибка при выполнении 'git add .'")
 
-    print("✅ Коммит и пуш успешно выполнены!")
+        run_command(f'git commit -m "{commit_message}"', "Ошибка при выполнении 'git commit'")
+
+        run_command("git push", "Ошибка при выполнении 'git push'")
+
+        print("✅ Коммит и пуш успешно выполнены!")
+
+    print("\nНажмите Enter, чтобы закрыть консоль...")
+    input()
 
 if __name__ == "__main__":
     main()
