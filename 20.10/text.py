@@ -21,6 +21,7 @@ class Text:
         self.text = text
     
     def get_toxic_text(self, text=None, intoxication=0):
+        '''Получить "пьяный" текст'''
         if text is None:
             text = self.text
 
@@ -28,7 +29,7 @@ class Text:
 
         len_of_wrong_symbol = int(len(text)/100 * intoxication / 10) # Кол-во неверных символов
         for i in range(len_of_wrong_symbol):
-            text[randint(0, len(text)-1)] = alphabet[randint(0, len(alphabet)-1)]
+            text[randint(0, len(text)-1)] = alphabet[randint(0, len(alphabet)-1)] # Меняем рандомный символ на другой
         return ''.join(text)
 
 
@@ -36,10 +37,10 @@ class Text:
         if text is None:
             text = self.text
         
-        output = ''
-        for i in self.get_toxic_text(text=text, intoxication=intoxication): # Делаем текст "пьяным":
+        output = '' # Символы, которые уже вывели
+        for i in self.get_toxic_text(text=text, intoxication=intoxication): # Перебираем "пьяный" текст:
             self.clear()
-            output += i # Делаем текст "пьяным"
+            output += i 
             print(output+'▒')
             sleep(0.01)
         
