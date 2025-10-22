@@ -3,7 +3,6 @@ from time import sleep
 
 class Text:
     def __init__(self, text=''):
-        self.intoxication = 0 # Степень опьянения 0 - 100 %
         self.text = text
 
     def clear(self):
@@ -12,7 +11,7 @@ class Text:
     def set_text(self, text):
         self.text = text
 
-    def typing(self):
+    def typing(self, intoxication=0):
         output = ''
         for i in self.text:
             self.clear()
@@ -23,7 +22,7 @@ class Text:
         self.clear()
         print(self.text)
     
-    def print(self, text=None):
+    def print(self, text=None, intoxication=0):
         if text is None:
             print(self.text)
         else:

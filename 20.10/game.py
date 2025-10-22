@@ -1,3 +1,4 @@
+from characters import Knight, Dragon
 from text import Text
 
 class Game:
