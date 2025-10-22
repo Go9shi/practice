@@ -48,12 +48,12 @@ class Text:
         dragon_max_hp = dragon._max_hp
 
         bar = ''
-        painted = knight_hp//10 # Закрашенные очки хп хиро
-        unpainted = knight_max_hp//10 - painted # Незакрашенные очки хп хиро
+        painted = int(knight_hp//10) # Закрашенные очки хп хиро
+        unpainted = int(knight_max_hp//10 - painted) # Незакрашенные очки хп хиро
         bar += f'\nСэр Хиро: [{ '█'*painted + '_'*unpainted }] ({knight_hp}/{knight_max_hp})'
 
-        painted = dragon_hp//10 # Закрашенные очки хп драго
-        unpainted = dragon_max_hp//10 - painted # Незакрашенные очки хп драго
+        painted = int(dragon_hp//10) # Закрашенные очки хп драго
+        unpainted = int(dragon_max_hp//10 - painted) # Незакрашенные очки хп драго
         bar += f'\Драго: [{ '█'*painted + '_'*unpainted }] ({dragon_hp}/{dragon_max_hp})'
 
         return bar

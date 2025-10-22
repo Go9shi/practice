@@ -5,9 +5,12 @@ class Character:
         self._max_hp = max_hp
         self._base_damage = base_damage
 
-    def attack(self, opponent: Character):
+    def attack(self, opponent: Character, damage=None):
         '''Аттаковать кого-либо'''
-        opponent.hp -= self._base_damage
+        if damage is None:
+            opponent.hp -= self._base_damage
+        else:
+            opponent.hp -= damage
 
     def isAlive(self):
         return self.hp > 0
