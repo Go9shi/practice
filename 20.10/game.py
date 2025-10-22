@@ -89,8 +89,8 @@ class Game:
 
         if not self.knight.isAlive(): # Если хиро проиграл
             print(scenario['поражение_бой'])
-            input()
+            sleep(9999)
 
         if not self.dragon.isAlive(): # Если Хиро выйграл
             print(scenario['победа_бой'])
-            input()
+            sleep(9999)
