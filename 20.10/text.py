@@ -1,5 +1,14 @@
-import os
 from time import sleep
+from random import randint, choice
+import string
+import os
+
+# Создаём "алфавит" — набор символов, из которых будем выбирать
+# Можно добавить кириллицу вручную
+cyrillic_lower = 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'
+cyrillic_upper = cyrillic_lower.upper()
+alphabet = string.ascii_letters + string.digits + string.punctuation + ' ' + cyrillic_lower + cyrillic_upper
+
 
 class Text:
     def __init__(self, text=''):
@@ -10,28 +19,44 @@ class Text:
 
     def set_text(self, text):
         self.text = text
+    
+    def get_toxic_text(self, text=None, intoxication=0):
+        if text is None:
+            text = self.text
 
-    def typing(self, intoxication=0):
+        text = [i for i in text]
+
+        len_of_wrong_symbol = int(len(text)/100 * intoxication / 10) # Кол-во неверных символов
+        for i in range(len_of_wrong_symbol):
+            text[randint(0, len(text)-1)] = alphabet[randint(0, len(alphabet)-1)]
+        return ''.join(text)
+
+
+    def typing(self, text=None, intoxication=0):
+        if text is None:
+            text = self.text
+        
         output = ''
-        for i in self.text:
+        for i in self.get_toxic_text(text=text, intoxication=intoxication): # Делаем текст "пьяным":
             self.clear()
-            output += i
+            output += i # Делаем текст "пьяным"
             print(output+'▒')
             sleep(0.01)
         
         self.clear()
-        print(self.text)
+        self.print(text, intoxication=intoxication)
     
     def print(self, text=None, intoxication=0):
         if text is None:
-            print(self.text)
+            print(self.get_toxic_text(text=self.text, intoxication=intoxication))
         else:
-            print(text)
+            print(self.get_toxic_text(text=text, intoxication=intoxication))
 
 
 if __name__ == '__main__':
     text = Text()
     text.set_text(text = 'Сайт рыбатекст поможет дизайнеру, верстальщику, вебмастеру сгенерировать несколько абзацев более менее осмысленного текста рыбы на русском языке, а начинающему оратору отточить навык публичных выступлений в домашних условиях. При создании генератора мы использовали небезизвестный универсальный код речей. Текст генерируется абзацами случайным образом от двух до десяти предложений в абзаце, что позволяет сделать текст более привлекательным и живым для визуально-слухового восприятия.')
-    text.typing()
+    # text.typing()
     
-    text.print('')
+    # text.print()
+    text.typing(intoxication=100)
