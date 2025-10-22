@@ -3,6 +3,8 @@ from random import randint, choice
 import string
 import os
 
+from characters import Dragon, Knight
+
 # Создаём "алфавит" — набор символов, из которых будем выбирать
 # Можно добавить кириллицу вручную
 cyrillic_lower = 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'
@@ -31,6 +33,30 @@ class Text:
         for i in range(len_of_wrong_symbol):
             text[randint(0, len(text)-1)] = alphabet[randint(0, len(alphabet)-1)] # Меняем рандомный символ на другой
         return ''.join(text)
+    
+    def get_hp_bar(self, knight: Knight, dragon: Dragon):
+        '''
+        Получить бар с хп героев вида: 
+        Сэр Хиро: [██████████] (100/100)  
+        Драго:    [█████████████████████████] (250/250)
+        '''
+
+        knight_hp = knight.hp
+        knight_max_hp = knight._max_hp
+
+        dragon_hp = dragon.hp
+        dragon_max_hp = dragon._max_hp
+
+        bar = ''
+        painted = knight_hp//10 # Закрашенные очки хп хиро
+        unpainted = knight_max_hp//10 # Незакрашенные очки хп хиро
+        bar += f'\nСэр Хиро: [{ '█'*painted + '_'*unpainted }] ({knight_hp}/{knight_max_hp})'
+
+        painted = dragon_hp//10 # Закрашенные очки хп драго
+        unpainted = dragon_max_hp//10 # Незакрашенные очки хп драго
+        bar += f'\Драго: [{ '█'*painted + '_'*unpainted }] ({dragon_hp}/{dragon_max_hp})'
+
+        return bar
 
 
     def typing(self, text=None, intoxication=0):
