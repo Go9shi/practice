@@ -13,7 +13,7 @@ def run_command(cmd, error_msg="Ошибка при выполнении ком�
         )
         return result.stdout.strip()
     except subprocess.CalledProcessError as e:
-        print(f"❌ {error_msg}")
+        print(f"{error_msg}")
         print(f"Код ошибки: {e.returncode}")
         print(f"Вывод ошибки: {e.stderr}")
         sys.exit(1)
@@ -28,7 +28,6 @@ def generate_commit_message(status_output):
     if not status_output:
         return "No changes to commit"
     lines = status_output.splitlines()
-    # Обновлённый словарь, включающий все возможные состояния файлов
     changes = {
         "A": "добавлен",
         "M": "изменён",
@@ -52,33 +51,33 @@ def generate_commit_message(status_output):
     return f"Update: {summary_str}"
 
 def main():
-    print("🔍 Проверка репозитория...")
+    print("Проверка репозитория...")
     try:
         repo_root = run_command("git rev-parse --show-toplevel", "Вы не находитесь в Git-репозитории.")
     except SystemExit:
         return
 
-    print(f"📁 Репозиторий: {repo_root}")
+    print(f"Репозиторий: {repo_root}")
 
     current_branch = get_current_branch()
-    print(f"🌿 Текущая ветка: {current_branch}")
+    print(f"Текущая ветка: {current_branch}")
 
     status_output = get_status()
     if not status_output:
-        print("✅ Нет изменений для коммита.")
+        print("Нет изменений для коммита.")
     else:
-        print("\n📋 Статус изменений:")
+        print("\nСтатус изменений:")
         print(status_output)
 
-        user_input = input("\n📝 Введите сообщение коммита (нажмите Enter для автогенерации): ").strip()
+        user_input = input("\nВведите сообщение коммита (нажмите Enter для автогенерации): ").strip()
 
         if not user_input:
             commit_message = generate_commit_message(status_output)
-            print(f"🔄 Сгенерированное сообщение: {commit_message}")
+            print(f"Сгенерированное сообщение: {commit_message}")
         else:
             commit_message = user_input
 
-        print("\n🔄 Выполняю команды Git...")
+        print("\nВыполняю команды Git...")
 
         run_command("git add .", "Ошибка при выполнении 'git add .'")
 
@@ -86,7 +85,7 @@ def main():
 
         run_command("git push", "Ошибка при выполнении 'git push'")
 
-        print("✅ Коммит и пуш успешно выполнены!")
+        print("Коммит и пуш успешно выполнены!")
 
     print("\nНажмите Enter, чтобы закрыть консоль...")
     input()
