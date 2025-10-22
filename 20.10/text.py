@@ -54,7 +54,7 @@ class Text:
 
         painted = int(dragon_hp//10) # Закрашенные очки хп драго
         unpainted = int(dragon_max_hp//10 - painted) # Незакрашенные очки хп драго
-        bar += f'\Драго: [{ '█'*painted + '_'*unpainted }] ({dragon_hp}/{dragon_max_hp})'
+        bar += f'\nДраго: [{ '█'*painted + '_'*unpainted }] ({dragon_hp}/{dragon_max_hp})'
 
         return bar
 
