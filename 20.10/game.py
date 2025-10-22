@@ -1,6 +1,21 @@
+from text import Text
+
 class Game:
     def __init__(self):
         pass
 
-    def run():
+    def start():
         pass
+
+
+
+class Combat:
+    pass
+
+
+class StealthEscape:
+    pass
+
+
+class Bar:
+    pass
