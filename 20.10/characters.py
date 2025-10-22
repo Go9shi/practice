@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 class Character:
     def __init__(self, name, max_hp, base_damage):
         self.name = name
