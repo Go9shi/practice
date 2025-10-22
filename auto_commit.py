@@ -28,14 +28,24 @@ def generate_commit_message(status_output):
     if not status_output:
         return "No changes to commit"
     lines = status_output.splitlines()
-    changes = {"M": "изменён", "A": "добавлен", "D": "удалён", "R": "переименован"}
+    # Обновлённый словарь, включающий все возможные состояния файлов
+    changes = {
+        "A": "добавлен",
+        "M": "изменён",
+        "D": "удалён",
+        "R": "переименован",
+        "C": "скопирован",
+        "U": "конфликт",
+        "?": "новый файл (неотслеживаемый)",
+        "!": "игнорированный файл"
+    }
     summary = {}
     for line in lines:
-        if line.startswith(("A ", "M ", "D ", "R ")):
-            change_type = line[0]
+        if len(line) >= 2:
+            change_type = line[0]  # Первый символ — состояние файла
             if change_type in changes:
                 summary.setdefault(changes[change_type], 0)
-                summary[change_type] += 1
+                summary[changes[change_type]] += 1
     if not summary:
         return "minor update"
     summary_str = ", ".join([f"{v} {k}" for k, v in summary.items()])
