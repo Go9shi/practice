@@ -155,13 +155,17 @@ class Game:
         if choice=='1':
             self.drink_alco()
         elif choice=='2':
-            pass
+            print('В разработке(((')
+            sleep(3)
+            self.bar_scenario()
         elif choice=='3':
-            pass
+            print('В разработке(((')
+            sleep(3)
+            self.bar_scenario()
         elif choice=='4':
             self.start()
         else:
-            pass
+            self.bar_scenario()
     
 
     def drink_alco(self):
