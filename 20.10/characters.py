@@ -26,11 +26,11 @@ class Knight(Character):
         super().__init__(name, max_hp, base_damage)  # вызываем родительский __init__
         self.intoxication = 0 # Степень опьянения 0-100%
 
-def drink(self, intoxication_points):
-    '''Выпить алко'''
-    if self.intoxication + intoxication_points > 100:
-        self.intoxication = 100
-    self.intoxication += intoxication_points
+    def drink(self, intoxication_points):
+        '''Выпить алко'''
+        if self.intoxication + intoxication_points > 100:
+            self.intoxication = 100
+        self.intoxication += intoxication_points
         
 
 class Dragon(Character):
