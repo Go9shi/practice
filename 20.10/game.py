@@ -25,7 +25,7 @@ class Game:
         if choice=='1':
             self.combat_scenario()
         elif choice=='2':
-            pass
+            self.stealth_scenario()
         elif choice=='3':
             pass
         else:
@@ -94,3 +94,7 @@ class Game:
         if not self.dragon.isAlive(): # Если Хиро выйграл
             print(scenario['победа_бой'])
             sleep(9999)
+    
+
+    def stealth_scenario(self):
+        pass
