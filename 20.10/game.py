@@ -97,4 +97,39 @@ class Game:
     
 
     def stealth_scenario(self):
-        pass
+        '''Запуск сценария со стелсом'''
+        self.text.clear()
+        self.text.set_text(scenario['стелс_начало'])
+        self.text.print()
+        input('Нажмите [ENTER], чтобы начать побег.')
+
+        for i in scenario['стелс_испытания']: 
+            # i[0] - Игра говорит что за испытание перед игроком
+            # i[1] - Игрок успел выполнить задание
+            # i[2] - Игрок НЕ успел выполнить задание
+
+            self.text.clear()
+            self.text.set_text(i[0])
+            self.text.print()
+            start_time = datetime.now() # Когда пользователя попросили нажать
+            input()
+            end_time = datetime.now() # Когда пользователь нажал
+            delta = (end_time - start_time)
+            delta = delta.seconds + delta.microseconds*10**(-6) # вычисляем разницу в секундах
+
+            if delta>randint(10, 20)*0.2: # Задержка может быть в рандоме от 2 до 4 секунд
+                self.text.clear()
+                self.text.set_text(i[2])
+                self.text.print()
+                sleep(9999)
+                break
+            self.text.clear()
+            self.text.set_text(i[1])
+            self.text.print()
+            sleep(3)
+        
+        else: # Если удалось сбежать
+            self.text.clear()
+            self.text.set_text(scenario['стелс_финал'])
+            self.text.print()
+            sleep(9999)
